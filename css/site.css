@@ -1,0 +1,191 @@
+/* GameLaunch's website. The app's own colors and its two typefaces, served from this site only. */
+
+@font-face { font-family: "Orbitron"; src: url("../fonts/orbitron.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url("../fonts/rajdhani-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Rajdhani"; src: url("../fonts/rajdhani-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --void: #07060f;
+  --night: #130b2e;
+  --deep: #1c1145;
+  --cyan: #00e5ff;
+  --magenta: #ff2bd6;
+  --text: #f4f1ff;
+  --dim: #b3aed6;
+  --line: rgba(244, 241, 255, 0.16);
+  --display: "Orbitron", "Eurostile", "Segoe UI", sans-serif;
+  --body: "Rajdhani", "Segoe UI", system-ui, sans-serif;
+  --column: 68rem;
+  --gutter: 1.25rem;
+}
+
+* { box-sizing: border-box; }
+
+html { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--void);
+  color: var(--text);
+  font: 500 1.25rem/1.5 var(--body);
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--cyan); text-underline-offset: 0.2em; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; }
+h2 { font-weight: 800; font-size: clamp(1.5rem, 3.6vw, 2.3rem); letter-spacing: 0.01em; }
+p { margin: 0; max-width: 60ch; }
+
+.column { max-width: var(--column); margin-inline: auto; padding-inline: var(--gutter); }
+.band { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.band > .column > h2 + * { margin-top: 1.5rem; }
+
+/* The title screen: what the app shows when it opens. */
+
+.title-screen {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 4rem var(--gutter) 6rem;
+  background:
+    radial-gradient(60rem 34rem at 22% 12%, rgba(0, 229, 255, 0.2), transparent 70%),
+    radial-gradient(56rem 34rem at 82% 88%, rgba(255, 43, 214, 0.2), transparent 70%),
+    linear-gradient(var(--void), var(--deep) 55%, var(--night));
+}
+
+/* The synthwave floor of the app's Grid backdrop. */
+.title-screen::after {
+  content: "";
+  position: absolute;
+  inset: auto -60% 0;
+  height: 46%;
+  background:
+    linear-gradient(to right, rgba(0, 229, 255, 0.5) 2px, transparent 2px) 50% 0 / 4.5rem 100%,
+    linear-gradient(to bottom, rgba(255, 43, 214, 0.5) 2px, transparent 2px) 0 0 / 100% 2.6rem;
+  transform: perspective(26rem) rotateX(64deg);
+  transform-origin: bottom center;
+  -webkit-mask-image: linear-gradient(to top, #000 8%, transparent 92%);
+  mask-image: linear-gradient(to top, #000 8%, transparent 92%);
+  pointer-events: none;
+}
+
+.title-screen > div { position: relative; z-index: 1; }
+
+.emblem { width: clamp(8.5rem, 20vw, 14rem); height: auto; filter: drop-shadow(0 0 1.4rem rgba(0, 229, 255, 0.5)); }
+
+.wordmark {
+  margin-top: 1.75rem;
+  font-weight: 900;
+  font-size: clamp(1.9rem, 9.2vw, 6.25rem);
+  letter-spacing: 0.08em;
+  margin-right: -0.08em;
+  white-space: nowrap;
+  background: linear-gradient(90deg, var(--cyan), #fff 50%, var(--magenta));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 1.1rem rgba(0, 229, 255, 0.45));
+  animation: close-up 1.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.tagline { margin: 1rem auto 0; color: var(--dim); font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
+
+.press-start {
+  margin-top: clamp(2.5rem, 7vh, 4.5rem);
+  padding: 0.9rem 1.6rem;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: 700 clamp(1.05rem, 2.6vw, 1.4rem) var(--display);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  text-shadow: 0 0 1.1rem var(--magenta);
+  cursor: pointer;
+  animation: blink 0.85s ease-in-out 1.6s infinite alternate both;
+}
+.press-start:hover, .press-start:focus-visible { animation: none; opacity: 1; }
+
+.coming { margin: 1.25rem auto 0; color: var(--dim); font-size: 1.15rem; }
+
+@keyframes close-up { from { letter-spacing: 0.6em; margin-right: -0.6em; opacity: 0; } }
+@keyframes blink { from { opacity: 0.25; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark, .press-start { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* The video. */
+
+.screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--night);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+/* The shelf: screenshots side by side, moved sideways like the app's own row of games. */
+
+.shelf {
+  display: flex;
+  gap: 1.25rem;
+  margin: 1.75rem 0 0;
+  padding: 0.5rem max(var(--gutter), calc((100vw - var(--column)) / 2 + var(--gutter))) 1.25rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--magenta) transparent;
+}
+.shelf li { flex: 0 0 auto; scroll-snap-align: center; }
+.shelf img {
+  display: block;
+  height: min(74vh, 40rem);
+  width: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+/* What it does: four short answers, two to a row where there is room. */
+
+.answers { display: grid; gap: 2.25rem 3.5rem; margin: 2rem 0 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.answers dt { font: 700 1.2rem/1.2 var(--display); color: var(--cyan); }
+.answers dd { margin: 0.6rem 0 0; color: var(--dim); max-width: 44ch; }
+
+.quiet { background: linear-gradient(var(--night), var(--void)); }
+.pledge { font: 800 clamp(1.5rem, 4.4vw, 2.6rem)/1.2 var(--display); max-width: 22ch; }
+.pledge + p { margin-top: 1.5rem; color: var(--dim); }
+.pledge + p + p { margin-top: 1.25rem; }
+
+/* The pages of text. */
+
+.masthead { border-bottom: 1px solid var(--line); background: var(--night); }
+.masthead .column { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; padding-block: 1rem; }
+.masthead .home { display: inline-flex; align-items: center; gap: 0.7rem; font: 800 1.1rem var(--display); letter-spacing: 0.08em; color: var(--text); text-decoration: none; }
+.masthead .home img { width: 2.2rem; height: 2.2rem; border-radius: 0.5rem; }
+.masthead nav { display: flex; gap: 1.5rem; margin-left: auto; }
+
+.prose { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.prose h1 { font-weight: 900; font-size: clamp(1.7rem, 5vw, 2.8rem); }
+.prose h2 { font-size: clamp(1.2rem, 2.6vw, 1.5rem); margin-top: 2.75rem; color: var(--cyan); }
+.prose p, .prose ul { margin-top: 1rem; max-width: 62ch; }
+.prose ul { padding-left: 1.2em; }
+.prose li + li { margin-top: 0.6rem; }
+.prose strong { font-weight: 600; color: var(--text); }
+.prose .lead { color: var(--dim); }
+.prose .screen { margin-top: 1.75rem; max-width: 56rem; }
+.prose table { margin-top: 1.25rem; border-collapse: collapse; width: 100%; max-width: 62rem; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--line); }
+.prose th { font: 700 0.95rem var(--display); color: var(--dim); }
+
+footer { border-top: 1px solid var(--line); padding-block: 2.5rem 3.5rem; color: var(--dim); font-size: 1.05rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-bottom: 1rem; }
+footer p { max-width: none; }

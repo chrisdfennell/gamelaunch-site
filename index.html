@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameLaunch: a game launcher that plays like a game</title>
+<meta name="description" content="GameLaunch puts the games on your Android device on one shelf. Every session earns XP: level up, hunt trophies, unlock themes. No ads, no account, no internet access.">
+<meta property="og:title" content="GameLaunch">
+<meta property="og:description" content="A game launcher for Android that plays like a game. No ads, no account, no internet access.">
+<meta property="og:image" content="https://chrisdfennell.github.io/gamelaunch-site/img/share.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#130b2e">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="title-screen">
+  <div>
+    <svg class="emblem" viewBox="24 22 60 64" role="img" aria-label="GameLaunch's emblem: a play triangle in a hexagon">
+      <defs>
+        <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="33" y1="30" x2="75" y2="78"><stop stop-color="#00e5ff"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient>
+        <linearGradient id="play" gradientUnits="userSpaceOnUse" x1="48" y1="43" x2="66" y2="65"><stop stop-color="#fff"/><stop offset="1" stop-color="#b8a4ff"/></linearGradient>
+      </defs>
+      <path d="M54,30L74.78,42L74.78,66L54,78L33.22,66L33.22,42Z" fill="#130b2e" stroke="url(#edge)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M48,43.5L48,64.5L66,54Z" fill="url(#play)"/>
+    </svg>
+    <h1 class="wordmark">GAMELAUNCH</h1>
+    <p class="tagline">A game launcher that plays like a game.</p>
+    <button class="press-start" type="button" id="press-start">Press start</button>
+    <p class="coming">Coming to Google Play for Android phones.</p>
+  </div>
+</header>
+
+<main>
+  <section class="band" aria-labelledby="watch">
+    <div class="column">
+      <h2 id="watch">One minute of GameLaunch</h2>
+      <video class="screen" id="promo" controls playsinline preload="metadata" poster="img/promo-poster.jpg" width="1920" height="1080">
+        <source src="video/gamelaunch-promo.mp4" type="video/mp4">
+        <a href="video/gamelaunch-promo.mp4">Download the video</a>
+      </video>
+    </div>
+  </section>
+
+  <section class="band quiet" aria-labelledby="look">
+    <div class="column"><h2 id="look">What it looks like</h2></div>
+    <ul class="shelf" tabindex="0" aria-label="Screenshots. Scroll sideways for more.">
+      <li><img src="img/shot-1.jpg" width="720" height="1280" alt="The Games tab: a game called Star Racer at the front of a row of game cards, with its plays and play time and a Play button."></li>
+      <li><img src="img/shot-2.jpg" width="720" height="1280" loading="lazy" alt="A launch sequence: a game's icon inside a ring with a loading bar."></li>
+      <li><img src="img/shot-3.jpg" width="720" height="1280" loading="lazy" alt="A session summary: XP for launching, for a new game, for a streak and for a trophy, 111 XP in all, and a level up from 11 to 12."></li>
+      <li><img src="img/shot-4.jpg" width="720" height="1280" loading="lazy" alt="The Stats tab: level 11, 35 launches, 14 hours 35 minutes played, a 5 day streak and a chart of this week's play time by day."></li>
+      <li><img src="img/shot-5.jpg" width="720" height="1280" loading="lazy" alt="The Trophy Room: 6 of 13 trophies unlocked, among them Veteran, On Fire, Marathon and Night Owl."></li>
+      <li><img src="img/shot-6.jpg" width="720" height="1280" loading="lazy" alt="The Locker: color themes named Neon, Ember, Toxic and Glacier, with more locked until a higher level."></li>
+      <li><img src="img/shot-7.jpg" width="720" height="1280" loading="lazy" alt="The week in review: 7 hours 30 minutes played on 6 days, the three most played games, 12 sessions and 750 XP."></li>
+      <li><img src="img/shot-8.jpg" width="720" height="1280" loading="lazy" alt="The picture of a week that Share makes: the same numbers on a card with the app's name."></li>
+    </ul>
+  </section>
+
+  <section class="band" aria-labelledby="does">
+    <div class="column">
+      <h2 id="does">What it does</h2>
+      <dl class="answers">
+        <div>
+          <dt>Puts your games on one shelf</dt>
+          <dd>GameLaunch finds the games installed on your device by itself. Add anything else by hand, like an emulator or a cloud gaming app. Search by name, sort three ways, or let Surprise me pick.</dd>
+        </div>
+        <div>
+          <dt>Turns playing into progress</dt>
+          <dd>Start a game from GameLaunch and the session counts. Play time, streaks, new games and trophies all earn XP. There are 13 trophies to earn and 17 themes, backdrops and launch sequences to unlock.</dd>
+        </div>
+        <div>
+          <dt>Shows you your week</dt>
+          <dd>Launches, play time and your streak, day by day. Every week gets a recap, and one tap turns it into a picture you can share.</dd>
+        </div>
+        <div>
+          <dt>Works from the couch</dt>
+          <dd>Use a gamepad or a keyboard as well as touch. Two home screen widgets keep your level and your favorites one tap away, and Focus mode can silence notifications while you play.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band quiet" aria-labelledby="yours">
+    <div class="column">
+      <h2 class="pledge" id="yours">No ads. No account. No internet access.</h2>
+      <p>GameLaunch has no permission to use the internet, so your progress cannot leave your device unless you move it yourself, as a backup file or as a picture you share.</p>
+      <p><a href="privacy/">Read the privacy policy</a>, or see <a href="permissions/">how the two optional permissions are used</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="column">
+    <nav aria-label="More about GameLaunch">
+      <a href="privacy/">Privacy policy</a>
+      <a href="permissions/">Permissions</a>
+      <a href="https://github.com/chrisdfennell/gamelaunch-site/issues">Contact</a>
+    </nav>
+    <p>© 2026 chrisdfennell. Android and Google Play are trademarks of Google LLC.</p>
+  </div>
+</footer>
+
+<script>
+  // Press start plays the video, as it starts the app.
+  document.getElementById("press-start").addEventListener("click", function () {
+    var promo = document.getElementById("promo");
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    promo.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+    promo.play();
+  });
+</script>
+</body>
+</html>

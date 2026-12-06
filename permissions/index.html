@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How GameLaunch uses its permissions</title>
+<meta name="description" content="GameLaunch asks for two optional accesses, Usage access and Do Not Disturb access. What each is for, where you grant it, and what the app does without it.">
+<meta name="theme-color" content="#130b2e">
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="column">
+    <a class="home" href="../"><img src="../img/icon-192.png" width="192" height="192" alt="">GameLaunch</a>
+    <nav aria-label="Pages">
+      <a href="../privacy/">Privacy policy</a>
+      <a href="./" aria-current="page">Permissions</a>
+    </nav>
+  </div>
+</header>
+
+<main class="column prose">
+  <h1>How GameLaunch uses its permissions</h1>
+  <p class="lead">Two accesses, both optional, both granted by you in Android's own settings. The app works without either. It has no permission to use the internet, so nothing it reads leaves your device.</p>
+
+  <video class="screen" controls playsinline preload="metadata" poster="../img/permissions-poster.jpg" width="1920" height="1080">
+    <source src="../video/gamelaunch-permissions.mp4" type="video/mp4">
+    <a href="../video/gamelaunch-permissions.mp4">Download the video</a>
+  </video>
+
+  <h2>Usage access</h2>
+  <p><strong>What it is for.</strong> Exact play time: how long a game you started was in the foreground. That is the play time in the session summary, in your stats and in the week's recap, and it earns XP.</p>
+  <p><strong>Where you grant it.</strong> In GameLaunch, Setup, Boosters, Exact play time says what is read and why, and opens Android's Usage access settings. You turn it on there, and you can turn it off there at any time.</p>
+  <p><strong>Without it.</strong> Play time is counted from when you started a game in GameLaunch until you came back, and the app says so.</p>
+
+  <h2>Do Not Disturb access</h2>
+  <p><strong>What it is for.</strong> Focus mode: Do Not Disturb is on while a game you started from GameLaunch is in front, and the setting you had before is restored when you return.</p>
+  <p><strong>Where you grant it.</strong> In GameLaunch, Setup, Boosters, Focus mode opens Android's Do Not Disturb access settings. After that, Focus mode is a switch, and it is off until you turn it on.</p>
+  <p><strong>Without it.</strong> Focus mode cannot be switched on. Nothing else changes.</p>
+
+  <h2>Everything the app asks for</h2>
+  <table>
+    <thead><tr><th scope="col">Permission</th><th scope="col">Used for</th><th scope="col">Asked how</th></tr></thead>
+    <tbody>
+      <tr><td>Usage access (PACKAGE_USAGE_STATS)</td><td>Exact play time</td><td>You grant it in Android's settings. Optional</td></tr>
+      <tr><td>Do Not Disturb access (ACCESS_NOTIFICATION_POLICY)</td><td>Focus mode</td><td>You grant it in Android's settings. Optional</td></tr>
+      <tr><td>Vibration (VIBRATE)</td><td>A short buzz on button presses, which you can switch off in Setup</td><td>Granted when the app is installed</td></tr>
+    </tbody>
+  </table>
+  <p>GameLaunch does not ask for internet access, your location, your contacts, your files, the camera or the microphone. It finds your games by asking Android which installed apps can be started.</p>
+  <p>What the app keeps and what can leave your device is in the <a href="../privacy/">privacy policy</a>.</p>
+</main>
+
+<footer>
+  <div class="column">
+    <nav aria-label="More about GameLaunch">
+      <a href="../">GameLaunch</a>
+      <a href="../privacy/">Privacy policy</a>
+      <a href="https://github.com/chrisdfennell/gamelaunch-site/issues">Contact</a>
+    </nav>
+    <p>© 2026 chrisdfennell. Android and Google Play are trademarks of Google LLC.</p>
+  </div>
+</footer>
+</body>
+</html>
