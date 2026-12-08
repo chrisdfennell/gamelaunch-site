@@ -4,199 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GameLaunch: a game launcher that plays like a game</title>
-<meta name="description" content="GameLaunch puts the games on your Android device on one shelf. Every session earns XP: level up, hunt trophies, earn themes. No ads, no account, no internet access.">
+<meta name="description" content="GameLaunch puts the games on your Android device on one shelf. Every session earns XP: level up, hunt trophies, unlock themes. No ads, no account of its own, nothing collected.">
 <meta property="og:title" content="GameLaunch">
-<meta property="og:description" content="A game launcher for Android that plays like a game. No ads, no account, no internet access.">
+<meta property="og:description" content="A game launcher for Android that plays like a game. No ads, no account of its own, nothing collected.">
 <meta property="og:image" content="https://chrisdfennell.github.io/gamelaunch-site/img/share.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#130b2e">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="stylesheet" href="css/site.css">
-<script src="js/play.js" defer></script>
 </head>
 <body>
 
-<header class="title-screen" id="top">
+<header class="title-screen">
   <div>
     <svg class="emblem" viewBox="24 22 60 64" role="img" aria-label="GameLaunch's emblem: a play triangle in a hexagon">
       <defs>
-        <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="33" y1="30" x2="75" y2="78"><stop style="stop-color:var(--primary)"/><stop offset="1" style="stop-color:var(--secondary)"/></linearGradient>
-        <linearGradient id="play" gradientUnits="userSpaceOnUse" x1="48" y1="43" x2="66" y2="65"><stop stop-color="#fff"/><stop offset="1" style="stop-color:var(--tertiary)"/></linearGradient>
+        <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="33" y1="30" x2="75" y2="78"><stop stop-color="#00e5ff"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient>
+        <linearGradient id="play" gradientUnits="userSpaceOnUse" x1="48" y1="43" x2="66" y2="65"><stop stop-color="#fff"/><stop offset="1" stop-color="#b8a4ff"/></linearGradient>
       </defs>
-      <path d="M54,30L74.78,42L74.78,66L54,78L33.22,66L33.22,42Z" style="fill:var(--deep)" stroke="url(#edge)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M54,30L74.78,42L74.78,66L54,78L33.22,66L33.22,42Z" fill="#130b2e" stroke="url(#edge)" stroke-width="3" stroke-linejoin="round"/>
       <path d="M48,43.5L48,64.5L66,54Z" fill="url(#play)"/>
     </svg>
     <h1 class="wordmark">GAMELAUNCH</h1>
     <p class="tagline">A game launcher that plays like a game.</p>
-    <a class="press-start" href="#stage-1">Press start</a>
-    <p class="coming">In closed testing on Google Play for Android phones. <a href="testers/">Testers get it free</a>.</p>
-    <p class="coming">Or <a href="#trailer">watch the one-minute trailer</a>.</p>
+    <button class="press-start" type="button" id="press-start">Press start</button>
+    <p class="coming">Coming to Google Play for Android phones. <a href="testers/">Help test it</a>.</p>
   </div>
 </header>
 
-<div class="hud" id="hud" hidden>
-  <a class="hud-home" href="#top"><img src="img/icon-192.png" width="192" height="192" alt="Back to the title screen"></a>
-  <span class="lv">LV <span id="hud-level">1</span></span>
-  <div class="xp" id="hud-bar" role="progressbar" aria-label="XP toward the next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-  <span class="xp-count" id="hud-xp">0 / 100 XP</span>
-  <a class="hud-cta" href="testers/">Help test it</a>
-</div>
-<div class="toast" id="toast" role="status" hidden></div>
-
 <main>
-  <div class="column opening">
-    <h2>One session, start to finish</h2>
-    <p>Eight stages, in the order you meet them in the app.</p>
-    <p data-script hidden>This page keeps score the way GameLaunch does. Every stage you reach earns XP, XP raises your level, and a level can open a theme.</p>
-  </div>
-
-  <section class="stage" id="stage-1" aria-labelledby="s1">
-    <div class="column">
-      <span class="hex" aria-hidden="true">1</span>
-      <div class="stage-body">
-        <h3 id="s1"><span class="vh">Stage 1: </span>Pick a game</h3>
-        <p>GameLaunch finds the games on your phone by itself and lines them up on one shelf. Anything it misses, like an emulator or a cloud gaming app, you add by hand.</p>
-        <p>Search by name, sort three ways, or press Surprise me and let it choose. Touch, a gamepad and a keyboard all work.</p>
-      </div>
-      <figure class="shot"><img src="img/shot-1.jpg" width="720" height="1280" alt="The Games tab: a game called Star Racer at the front of a row of game cards, with its plays and play time and a Play button."></figure>
-    </div>
-  </section>
-
-  <section class="stage" id="stage-2" aria-labelledby="s2">
-    <div class="column">
-      <span class="hex" aria-hidden="true">2</span>
-      <div class="stage-body">
-        <h3 id="s2"><span class="vh">Stage 2: </span>Launch it</h3>
-        <p>Press Play and the game opens behind a launch sequence. Hyperspace comes with the app. Portal, Glitch and Supernova have to be earned.</p>
-        <p>Focus mode can silence notifications while you play.</p>
-      </div>
-      <figure class="shot"><img src="img/shot-2.jpg" width="720" height="1280" loading="lazy" alt="A launch sequence: a game's icon inside a ring with a loading bar."></figure>
-    </div>
-  </section>
-
-  <section class="stage" id="stage-3" aria-labelledby="s3">
-    <div class="column">
-      <span class="hex" aria-hidden="true">3</span>
-      <div class="stage-body">
-        <h3 id="s3"><span class="vh">Stage 3: </span>The session counts</h3>
-        <p>Come back from the game and GameLaunch adds it up. This is what a session earns:</p>
-        <table class="xp-rules">
-          <tr><th scope="row">Launching a game</th><td>+10 XP</td></tr>
-          <tr><th scope="row">A game you have not played before</th><td>+25 XP</td></tr>
-          <tr><th scope="row">Each minute played, up to 240 a session</th><td>+1 XP</td></tr>
-          <tr><th scope="row">Each day of a streak after the first, up to +50</th><td>+5 XP</td></tr>
-          <tr><th scope="row">A trophy</th><td>+50 XP</td></tr>
-        </table>
-      </div>
-      <figure class="shot"><img src="img/shot-3.jpg" width="720" height="1280" loading="lazy" alt="A session summary: XP for launching, for a new game, for a streak and for a trophy, 111 XP in all, and a level up from 11 to 12."></figure>
-    </div>
-  </section>
-
-  <section class="stage" id="stage-4" aria-labelledby="s4">
-    <div class="column">
-      <span class="hex" aria-hidden="true">4</span>
-      <div class="stage-body">
-        <h3 id="s4"><span class="vh">Stage 4: </span>Watch your numbers</h3>
-        <p>The Stats tab keeps your launches, play time and streak, day by day. Level 2 takes 100 XP, and each level after that takes 50 more than the one before.</p>
-        <p>Your rank follows your level: Rookie, then Challenger at level 5, Veteran at 10, Elite at 20, Master at 35 and Legend at 50. Two home screen widgets keep your level and your favorites one tap away.</p>
-      </div>
-      <figure class="shot"><img src="img/shot-4.jpg" width="720" height="1280" loading="lazy" alt="The Stats tab: level 11, 35 launches, 14 hours 35 minutes played, a 5 day streak and a chart of this week's play time by day."></figure>
-    </div>
-  </section>
-
-  <section class="stage" id="stage-5" aria-labelledby="s5">
-    <div class="column">
-      <span class="hex" aria-hidden="true">5</span>
-      <div class="stage-body">
-        <h3 id="s5"><span class="vh">Stage 5: </span>Get your week back</h3>
-        <p>Every week gets a recap: time played, days played, your three most played games, sessions and XP.</p>
-      </div>
-      <figure class="shot"><img src="img/shot-7.jpg" width="720" height="1280" loading="lazy" alt="The week in review: 7 hours 30 minutes played on 6 days, the three most played games, 12 sessions and 750 XP."></figure>
-    </div>
-  </section>
-
-  <section class="stage" id="stage-6" aria-labelledby="s6">
-    <div class="column">
-      <span class="hex" aria-hidden="true">6</span>
-      <div class="stage-body">
-        <h3 id="s6"><span class="vh">Stage 6: </span>Share it</h3>
-        <p>One tap turns the week into a picture you can send to a friend. Nothing else about your play leaves the phone, unless you export a backup yourself.</p>
-      </div>
-      <figure class="shot"><img src="img/shot-8.jpg" width="720" height="1280" loading="lazy" alt="The picture of a week that Share makes: the same numbers on a card with the app's name."></figure>
-    </div>
-  </section>
-
-  <section class="stage" id="stage-7" aria-labelledby="s7">
-    <div class="column">
-      <span class="hex" aria-hidden="true">7</span>
-      <div class="stage-body">
-        <h3 id="s7"><span class="vh">Stage 7: </span>Hunt 13 trophies</h3>
-        <p>Each trophy is worth 50 XP. A few come quickly. Centurion takes 100 launches.</p>
-        <div class="tiers">
-          <div class="tier bronze">
-            <h4>Bronze</h4>
-            <ul>
-              <li data-trophy="press-start"><b>Press Start</b><span>Launch your first game</span></li>
-              <li data-trophy="fan-favorite"><b>Fan Favorite</b><span>Mark a game as a favorite</span></li>
-              <li data-trophy="collector"><b>Collector</b><span>Have 10 games in your library</span></li>
-            </ul>
-          </div>
-          <div class="tier silver">
-            <h4>Silver</h4>
-            <ul>
-              <li data-trophy="explorer"><b>Explorer</b><span>Play 5 different games</span></li>
-              <li data-trophy="on-fire"><b>On Fire</b><span>Play 3 days in a row</span></li>
-              <li data-trophy="night-owl"><b>Night Owl</b><span>Launch a game between midnight and 4 AM</span></li>
-              <li data-trophy="early-bird"><b>Early Bird</b><span>Launch a game between 5 and 7 AM</span></li>
-            </ul>
-          </div>
-          <div class="tier gold">
-            <h4>Gold</h4>
-            <ul>
-              <li data-trophy="marathon"><b>Marathon</b><span>Play one session for an hour</span></li>
-              <li data-trophy="dedicated"><b>Dedicated</b><span>Launch the same game 25 times</span></li>
-              <li data-trophy="archivist"><b>Archivist</b><span>Have 25 games in your library</span></li>
-              <li data-trophy="unstoppable"><b>Unstoppable</b><span>Play 7 days in a row</span></li>
-              <li data-trophy="veteran"><b>Veteran</b><span>Reach level 10</span></li>
-            </ul>
-          </div>
-          <div class="tier platinum">
-            <h4>Platinum</h4>
-            <ul>
-              <li data-trophy="centurion"><b>Centurion</b><span>Launch 100 games</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <figure class="shot"><img src="img/shot-5.jpg" width="720" height="1280" loading="lazy" alt="The Trophy Room: 6 of 13 trophies unlocked, among them Veteran, On Fire, Marathon and Night Owl."></figure>
-    </div>
-  </section>
-
-  <section class="stage" id="stage-8" aria-labelledby="s8">
-    <div class="column">
-      <span class="hex" aria-hidden="true">8</span>
-      <div class="stage-body">
-        <h3 id="s8"><span class="vh">Stage 8: </span>Open the Locker</h3>
-        <p>17 things to earn: 9 themes, 4 backdrops and 4 launch sequences. Levels open most of them, and three wait behind a trophy. These are the nine themes, in the app's own colors.</p>
-        <p data-script hidden>Any theme you earn on this page, you can put on this page.</p>
-        <ul class="locker">
-          <li class="swatch t-neon" data-theme="neon"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h4>Neon</h4><p>Cyan and magenta</p><p class="need">From the start</p><button type="button" class="button equip" hidden>Equip</button></li>
-          <li class="swatch t-ember" data-theme="ember"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h4>Ember</h4><p>Orange and red</p><p class="need">Level 3</p><button type="button" class="button equip" hidden>Equip</button></li>
-          <li class="swatch t-toxic" data-theme="toxic"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h4>Toxic</h4><p>Acid green and teal</p><p class="need">Level 5</p><button type="button" class="button equip" hidden>Equip</button></li>
-          <li class="swatch t-glacier" data-theme="glacier"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h4>Glacier</h4><p>Ice blue and white</p><p class="need">Level 10</p><button type="button" class="button equip" hidden>Equip</button></li>
-          <li class="swatch t-royal" data-theme="royal"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h4>Royal</h4><p>Gold and purple</p><p class="need">Level 20</p><button type="button" class="button equip" hidden>Equip</button></li>
-          <li class="swatch t-phantom" data-theme="phantom"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h4>Phantom</h4><p>White on black, red accent</p><p class="need">Level 35</p><button type="button" class="button equip" hidden>Equip</button></li>
-          <li class="swatch t-legend" data-theme="legend"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h4>Legend</h4><p>Gold and white</p><p class="need">Level 50</p><button type="button" class="button equip" hidden>Equip</button></li>
-          <li class="swatch t-midnight" data-theme="midnight"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h4>Midnight</h4><p>Deep blue and violet</p><p class="need">Night Owl trophy</p><button type="button" class="button equip" hidden>Equip</button></li>
-          <li class="swatch t-sunrise" data-theme="sunrise"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><h4>Sunrise</h4><p>Pink and orange</p><p class="need">Early Bird trophy</p><button type="button" class="button equip" hidden>Equip</button></li>
-        </ul>
-      </div>
-      <figure class="shot"><img src="img/shot-6.jpg" width="720" height="1280" loading="lazy" alt="The Locker: color themes named Neon, Ember, Toxic and Glacier, with more locked until a higher level."></figure>
-    </div>
-  </section>
-
-  <section class="band" id="trailer" aria-labelledby="watch">
+  <section class="band" aria-labelledby="watch">
     <div class="column">
       <h2 id="watch">One minute of GameLaunch</h2>
       <video class="screen" id="promo" controls playsinline preload="metadata" poster="img/promo-poster.jpg" width="1920" height="1080">
@@ -206,27 +44,49 @@
     </div>
   </section>
 
-  <section class="band" aria-labelledby="yours">
+  <section class="band quiet" aria-labelledby="look">
+    <div class="column"><h2 id="look">What it looks like</h2></div>
+    <ul class="shelf" tabindex="0" aria-label="Screenshots. Scroll sideways for more.">
+      <li><img src="img/shot-1.jpg" width="720" height="1280" alt="The Games tab: a game called Star Racer at the front of a row of game cards, with its plays and play time and a Play button."></li>
+      <li><img src="img/shot-2.jpg" width="720" height="1280" loading="lazy" alt="A launch sequence: a game's icon inside a ring with a loading bar."></li>
+      <li><img src="img/shot-3.jpg" width="720" height="1280" loading="lazy" alt="A session summary: XP for launching, for a new game, for a streak and for a trophy, 111 XP in all, and a level up from 11 to 12."></li>
+      <li><img src="img/shot-4.jpg" width="720" height="1280" loading="lazy" alt="The Stats tab: level 11, 35 launches, 14 hours 35 minutes played, a 5 day streak and a chart of this week's play time by day."></li>
+      <li><img src="img/shot-5.jpg" width="720" height="1280" loading="lazy" alt="The Trophy Room: 6 of 13 trophies unlocked, among them Veteran, On Fire, Marathon and Night Owl."></li>
+      <li><img src="img/shot-6.jpg" width="720" height="1280" loading="lazy" alt="The Locker: color themes named Neon, Ember, Toxic and Glacier, with more locked until a higher level."></li>
+      <li><img src="img/shot-7.jpg" width="720" height="1280" loading="lazy" alt="The week in review: 7 hours 30 minutes played on 6 days, the three most played games, 12 sessions and 750 XP."></li>
+      <li><img src="img/shot-8.jpg" width="720" height="1280" loading="lazy" alt="The picture of a week that Share makes: the same numbers on a card with the app's name."></li>
+    </ul>
+  </section>
+
+  <section class="band" aria-labelledby="does">
     <div class="column">
-      <h2 class="pledge" id="yours">No ads. No account. No internet access.</h2>
-      <p>GameLaunch has no permission to use the internet, so your progress cannot leave your device unless you move it yourself, as a backup file or as a picture you share.</p>
-      <p><a href="privacy/">Read the privacy policy</a>, or see <a href="permissions/">how the two optional permissions are used</a>.</p>
+      <h2 id="does">What it does</h2>
+      <dl class="answers">
+        <div>
+          <dt>Puts your games on one shelf</dt>
+          <dd>GameLaunch finds the games installed on your device by itself. Add anything else by hand, like an emulator or a cloud gaming app. Search by name, sort three ways, or let Surprise me pick.</dd>
+        </div>
+        <div>
+          <dt>Turns playing into progress</dt>
+          <dd>Start a game from GameLaunch and the session counts. Play time, streaks, new games and trophies all earn XP. There are 13 trophies to earn and 17 themes, backdrops and launch sequences to unlock.</dd>
+        </div>
+        <div>
+          <dt>Shows you your week</dt>
+          <dd>Launches, play time and your streak, day by day. Every week gets a recap, and one tap turns it into a picture you can share.</dd>
+        </div>
+        <div>
+          <dt>Works from the couch</dt>
+          <dd>Use a gamepad or a keyboard as well as touch. Two home screen widgets keep your level and your favorites one tap away, and Focus mode can silence notifications while you play.</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
-  <section class="finish" id="finish" aria-labelledby="join">
+  <section class="band quiet" aria-labelledby="yours">
     <div class="column">
-      <div class="session panel" id="session" hidden>
-        <h2>Session complete</h2>
-        <table class="xp-rules"><tbody id="session-lines"></tbody></table>
-        <p class="total" id="session-total"></p>
-        <p class="level" id="session-level"></p>
-      </div>
-      <div class="cta">
-        <h2 id="join">Testers get it free</h2>
-        <p>GameLaunch is in closed testing on Google Play. It will cost $0.99, and the first 100 testers get a promo code. Joining takes about two minutes.</p>
-        <p><a class="button" href="testers/">Become a tester</a></p>
-      </div>
+      <h2 class="pledge" id="yours">No ads. No account of its own. Nothing collected.</h2>
+      <p>GameLaunch uses the internet for one thing only: Google Play Games, which shows your trophies as achievements in your Play Games profile and which you can switch off in Setup. Nothing else leaves your device unless you move it yourself, as a backup file or as a picture you share.</p>
+      <p><a href="privacy/">Read the privacy policy</a>, or see <a href="permissions/">how the two optional permissions are used</a>.</p>
     </div>
   </section>
 </main>
@@ -241,5 +101,15 @@
     <p>© 2026 chrisdfennell. Android and Google Play are trademarks of Google LLC.</p>
   </div>
 </footer>
+
+<script>
+  // Press start plays the video, as it starts the app.
+  document.getElementById("press-start").addEventListener("click", function () {
+    var promo = document.getElementById("promo");
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    promo.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+    promo.play();
+  });
+</script>
 </body>
 </html>

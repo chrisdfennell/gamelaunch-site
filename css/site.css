@@ -1,40 +1,27 @@
-/* GameLaunch's website. The app's own colors, shapes and two typefaces, served from this site only. */
+/* GameLaunch's website. The app's own colors and its two typefaces, served from this site only. */
 
 @font-face { font-family: "Orbitron"; src: url("../fonts/orbitron.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: "Rajdhani"; src: url("../fonts/rajdhani-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Rajdhani"; src: url("../fonts/rajdhani-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 
-/* A theme is six colors, as in the app (ui/theme/Palette.kt): three accents and three
-   background tones, darkest first. Neon is the one a player starts with. A class colors one
-   swatch; the attribute, on the page's root, colors the page. */
-:root, .t-neon { --primary: #00e5ff; --secondary: #ff2bd6; --tertiary: #7c4dff; --void: #07060f; --deep: #130b2e; --night: #1c1145; }
-.t-ember, [data-theme="ember"] { --primary: #ff7a1a; --secondary: #ff2d55; --tertiary: #ffb300; --void: #0f0705; --deep: #2a0f0a; --night: #45170f; }
-.t-toxic, [data-theme="toxic"] { --primary: #7cff4d; --secondary: #00e5a0; --tertiary: #d4ff3a; --void: #050d07; --deep: #0b2414; --night: #123a1e; }
-.t-glacier, [data-theme="glacier"] { --primary: #8fd8ff; --secondary: #5b8cff; --tertiary: #b8c6ff; --void: #050a12; --deep: #0b1b33; --night: #12284d; }
-.t-royal, [data-theme="royal"] { --primary: #ffc940; --secondary: #b04dff; --tertiary: #7a3cff; --void: #0b0612; --deep: #1f0d36; --night: #2e1450; }
-.t-phantom, [data-theme="phantom"] { --primary: #f2f2f2; --secondary: #ff3b4e; --tertiary: #9aa0a6; --void: #050505; --deep: #111114; --night: #1c1c21; }
-.t-legend, [data-theme="legend"] { --primary: #ffe08a; --secondary: #ff9d2e; --tertiary: #fff4d6; --void: #0d0a04; --deep: #2a2008; --night: #3d2f0c; }
-.t-midnight, [data-theme="midnight"] { --primary: #5b7cff; --secondary: #9a4dff; --tertiary: #2bd9ff; --void: #03040f; --deep: #0a0f33; --night: #10184d; }
-.t-sunrise, [data-theme="sunrise"] { --primary: #ff8fa3; --secondary: #ffa63d; --tertiary: #ff5da2; --void: #100609; --deep: #331024; --night: #4d1a2e; }
-
 :root {
+  --void: #07060f;
+  --night: #130b2e;
+  --deep: #1c1145;
+  --cyan: #00e5ff;
+  --magenta: #ff2bd6;
   --text: #f4f1ff;
-  --dim: rgba(244, 241, 255, 0.72);
+  --dim: #b3aed6;
   --line: rgba(244, 241, 255, 0.16);
-  --gold: #ffc940;
-  --silver: #cfd6e6;
-  --bronze: #e39a6b;
-  --platinum: #dff6ff;
   --display: "Orbitron", "Eurostile", "Segoe UI", sans-serif;
   --body: "Rajdhani", "Segoe UI", system-ui, sans-serif;
   --column: 68rem;
   --gutter: 1.25rem;
-  --cut: 0.9rem;
 }
 
 * { box-sizing: border-box; }
 
-html { color-scheme: dark; scroll-behavior: smooth; }
+html { color-scheme: dark; }
 
 body {
   margin: 0;
@@ -44,74 +31,17 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
-[hidden] { display: none !important; }
-
-a { color: var(--primary); text-underline-offset: 0.2em; }
+a { color: var(--cyan); text-underline-offset: 0.2em; }
 a:hover { color: var(--text); }
-:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
 
-h1, h2, h3, h4 { font-family: var(--display); line-height: 1.15; margin: 0; }
-h2 { font-weight: 800; font-size: clamp(1.5rem, 3.6vw, 2.2rem); letter-spacing: 0.01em; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; }
+h2 { font-weight: 800; font-size: clamp(1.5rem, 3.6vw, 2.3rem); letter-spacing: 0.01em; }
 p { margin: 0; max-width: 60ch; }
 
 .column { max-width: var(--column); margin-inline: auto; padding-inline: var(--gutter); }
-.band { padding-block: clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--line); }
+.band { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .band > .column > h2 + * { margin-top: 1.5rem; }
-.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-/* The app's shapes. Its panels and buttons have two cut corners, and its badges are hexagons.
-   A border cannot follow a cut, so a panel's edge is the element itself and ::before is its face. */
-
-.panel, .swatch, .toast, .button, .shot img {
-  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
-}
-.panel, .swatch, .toast { position: relative; isolation: isolate; background: var(--edge, var(--line)); }
-.panel::before, .swatch::before, .toast::before {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  z-index: -1;
-  background: var(--face, var(--deep));
-  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
-}
-
-.button {
-  --cut: 0.6rem;
-  display: inline-block;
-  padding: 0.8rem 1.5rem;
-  border: 0;
-  background: linear-gradient(90deg, var(--primary), var(--tertiary) 170%);
-  color: var(--void);
-  font: 700 0.95rem/1.2 var(--display);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  cursor: pointer;
-}
-.button:hover { color: var(--void); filter: brightness(1.15); }
-.button:focus-visible { outline: 3px solid var(--void); outline-offset: -6px; }
-
-.hex {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  width: 3.25rem;
-  height: 3.75rem;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: var(--text);
-  font: 800 1.3rem/1 var(--display);
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-}
-.hex::before {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  z-index: -1;
-  background: var(--void);
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  transition: opacity 0.5s;
-}
 
 /* The title screen: what the app shows when it opens. */
 
@@ -124,8 +54,9 @@ p { margin: 0; max-width: 60ch; }
   overflow: hidden;
   padding: 4rem var(--gutter) 6rem;
   background:
-    radial-gradient(70% 16% at 50% 57%, color-mix(in srgb, var(--secondary) 34%, transparent), transparent 72%),
-    linear-gradient(var(--void), var(--deep) 56%, var(--night));
+    radial-gradient(60rem 34rem at 22% 12%, rgba(0, 229, 255, 0.2), transparent 70%),
+    radial-gradient(56rem 34rem at 82% 88%, rgba(255, 43, 214, 0.2), transparent 70%),
+    linear-gradient(var(--void), var(--deep) 55%, var(--night));
 }
 
 /* The synthwave floor of the app's Grid backdrop. */
@@ -133,10 +64,10 @@ p { margin: 0; max-width: 60ch; }
   content: "";
   position: absolute;
   inset: auto -60% 0;
-  height: 44%;
+  height: 46%;
   background:
-    linear-gradient(to right, color-mix(in srgb, var(--primary) 50%, transparent) 2px, transparent 2px) 50% 0 / 4.5rem 100%,
-    linear-gradient(to bottom, color-mix(in srgb, var(--secondary) 50%, transparent) 2px, transparent 2px) 0 0 / 100% 2.6rem;
+    linear-gradient(to right, rgba(0, 229, 255, 0.5) 2px, transparent 2px) 50% 0 / 4.5rem 100%,
+    linear-gradient(to bottom, rgba(255, 43, 214, 0.5) 2px, transparent 2px) 0 0 / 100% 2.6rem;
   transform: perspective(26rem) rotateX(64deg);
   transform-origin: bottom center;
   -webkit-mask-image: linear-gradient(to top, #000 8%, transparent 92%);
@@ -146,7 +77,7 @@ p { margin: 0; max-width: 60ch; }
 
 .title-screen > div { position: relative; z-index: 1; }
 
-.emblem { width: clamp(8.5rem, 20vw, 14rem); height: auto; filter: drop-shadow(0 0 1.4rem color-mix(in srgb, var(--primary) 50%, transparent)); }
+.emblem { width: clamp(8.5rem, 20vw, 14rem); height: auto; filter: drop-shadow(0 0 1.4rem rgba(0, 229, 255, 0.5)); }
 
 .wordmark {
   margin-top: 1.75rem;
@@ -155,152 +86,40 @@ p { margin: 0; max-width: 60ch; }
   letter-spacing: 0.08em;
   margin-right: -0.08em;
   white-space: nowrap;
-  color: #fff;
-  /* White letters with the theme's two accents split to either side, like the app's Glitch launch sequence. */
-  text-shadow: -0.035em 0 var(--primary), 0.035em 0 var(--secondary), 0 0 0.45em color-mix(in srgb, var(--primary) 50%, transparent);
+  background: linear-gradient(90deg, var(--cyan), #fff 50%, var(--magenta));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 1.1rem rgba(0, 229, 255, 0.45));
   animation: close-up 1.6s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 .tagline { margin: 1rem auto 0; color: var(--dim); font-size: clamp(1.25rem, 2.6vw, 1.75rem); }
 
 .press-start {
-  display: inline-block;
   margin-top: clamp(2.5rem, 7vh, 4.5rem);
   padding: 0.9rem 1.6rem;
+  border: 0;
+  background: none;
   color: var(--text);
   font: 700 clamp(1.05rem, 2.6vw, 1.4rem) var(--display);
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  text-decoration: none;
-  text-shadow: 0 0 1.1rem var(--secondary);
+  text-shadow: 0 0 1.1rem var(--magenta);
+  cursor: pointer;
   animation: blink 0.85s ease-in-out 1.6s infinite alternate both;
 }
-.press-start:hover, .press-start:focus-visible { animation: none; opacity: 1; color: var(--text); }
+.press-start:hover, .press-start:focus-visible { animation: none; opacity: 1; }
 
 .coming { margin: 1.25rem auto 0; color: var(--dim); font-size: 1.15rem; }
 
 @keyframes close-up { from { letter-spacing: 0.6em; margin-right: -0.6em; opacity: 0; } }
 @keyframes blink { from { opacity: 0.25; } to { opacity: 1; } }
-@keyframes arrive { from { opacity: 0; transform: translateY(-0.6rem); } }
 
-/* The score of a visit, as the app shows a player's: level, a bar in ten segments, XP. */
-
-.hud {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.5rem var(--gutter);
-  background: var(--void);
-  border-bottom: 1px solid var(--line);
-  transition: transform 0.3s;
+@media (prefers-reduced-motion: reduce) {
+  .wordmark, .press-start { animation: none; }
+  html { scroll-behavior: auto; }
 }
-.hud.away { transform: translateY(-110%); }
-.hud-home { display: grid; }
-.hud-home img { width: 2rem; height: 2rem; border-radius: 0.45rem; }
-.lv { font: 800 1rem/1 var(--display); letter-spacing: 0.08em; white-space: nowrap; }
-.xp {
-  flex: 1 1 6rem;
-  max-width: 22rem;
-  height: 0.6rem;
-  border-radius: 1rem;
-  background: rgba(244, 241, 255, 0.16);
-  overflow: hidden;
-  -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(10% - 2px), transparent calc(10% - 2px) 10%);
-  mask: repeating-linear-gradient(90deg, #000 0 calc(10% - 2px), transparent calc(10% - 2px) 10%);
-}
-.xp span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.xp-count { color: var(--dim); font: 700 0.8rem/1 var(--display); letter-spacing: 0.06em; white-space: nowrap; }
-.hud-cta { margin-left: auto; font-weight: 600; white-space: nowrap; }
-
-.toast {
-  --edge: var(--gold);
-  position: fixed;
-  z-index: 11;
-  top: 4rem;
-  right: var(--gutter);
-  width: min(21rem, calc(100vw - 2 * var(--gutter)));
-  padding: 0.9rem 1.2rem 1.1rem;
-  animation: arrive 0.35s both;
-}
-.toast strong { display: block; color: var(--gold); font: 800 1rem/1.25 var(--display); letter-spacing: 0.06em; }
-.toast span { display: block; margin-top: 0.2rem; color: var(--dim); font-size: 1.05rem; line-height: 1.3; }
-.toast .button { margin-top: 0.7rem; }
-
-/* One session, start to finish: a stage for each of the app's screens. */
-
-.opening { padding-block: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 3vw, 2.5rem); }
-.opening p { margin-top: 1rem; color: var(--dim); }
-
-/* On a phone the number sits beside the stage's name and the words run the full width. */
-.stage { scroll-margin-top: 3.5rem; }
-.stage > .column { display: flow-root; padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
-.stage .hex { float: left; margin-right: 1rem; }
-.stage.cleared .hex { color: var(--void); }
-.stage.cleared .hex::before { opacity: 0; }
-
-.stage-body { max-width: 36rem; }
-.stage-body h3 { display: flex; align-items: center; min-height: 3.75rem; font-weight: 800; font-size: clamp(1.4rem, 3.2vw, 2rem); }
-.stage-body > h3 ~ * { clear: left; margin-top: 1rem; }
-.stage-body p { color: var(--dim); }
-
-.shot { margin: 1.75rem 0 0; }
-.shot img { --cut: 1.4rem; display: block; width: min(100%, 21rem); height: auto; margin-inline: auto; }
-
-/* With room, the screen stands beside the words, and the words stay in view while it goes by. */
-@media (min-width: 58rem) {
-  .stage > .column { display: grid; grid-template-columns: auto minmax(0, 1fr) clamp(15rem, 26vw, 19rem); column-gap: 2rem; align-items: start; }
-  .stage .hex { margin-right: 0; }
-  .stage .hex, .stage-body { position: sticky; top: 4.75rem; }
-  .shot { margin-top: 0; }
-}
-
-/* What a session earns, set like the rows of the app's session summary. */
-.xp-rules { width: 100%; max-width: 31rem; border-collapse: collapse; }
-.xp-rules th, .xp-rules td { padding: 0.5rem 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
-.xp-rules th { padding-right: 1rem; color: var(--text); font-weight: 500; text-align: left; }
-.xp-rules td { color: var(--primary); font: 700 0.95rem/1.2 var(--display); letter-spacing: 0.04em; text-align: right; white-space: nowrap; }
-
-/* The Trophy Room: 13 trophies in four tiers. A medal is dim until the trophy is earned. */
-.tiers { display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
-.tier h4 { color: var(--tier); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.16em; text-transform: uppercase; }
-.tier.bronze { --tier: var(--bronze); }
-.tier.silver { --tier: var(--silver); }
-.tier.gold { --tier: var(--gold); }
-.tier.platinum { --tier: var(--platinum); }
-.tier ul { display: grid; gap: 0.75rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
-.tier li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); column-gap: 0.7rem; line-height: 1.3; }
-.tier li::before {
-  content: "";
-  grid-row: 1 / span 3;
-  width: 1.5rem;
-  height: 1.73rem;
-  margin-top: 0.1rem;
-  background: var(--tier);
-  opacity: 0.3;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  transition: opacity 0.5s;
-}
-.tier li.earned::before { opacity: 1; }
-.tier b { font-weight: 600; }
-.tier li span { color: var(--dim); font-size: 1.1rem; }
-.tier li em { color: var(--tier); font-size: 1rem; font-style: normal; font-weight: 600; }
-
-/* The Locker: each theme in its own colors, as the app's Locker shows it. */
-.locker { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); margin: 0; padding: 0; list-style: none; }
-.swatch { --cut: 0.7rem; --face: var(--void); --edge: color-mix(in srgb, var(--primary) 55%, transparent); padding: 0.7rem 0.8rem 0.9rem; }
-.dots { display: flex; justify-content: center; gap: 0.5rem; padding: 0.8rem 0.5rem; background: linear-gradient(135deg, var(--deep), var(--night)); }
-.dots i { width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0.7rem var(--primary); }
-.dots i:nth-child(2) { background: var(--secondary); box-shadow: 0 0 0.7rem var(--secondary); }
-.dots i:nth-child(3) { background: var(--tertiary); box-shadow: 0 0 0.7rem var(--tertiary); }
-.swatch h4 { margin-top: 0.7rem; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase; }
-.swatch p { margin-top: 0.15rem; color: var(--dim); font-size: 1.02rem; line-height: 1.25; }
-.swatch .need { margin-top: 0.55rem; color: var(--gold); font: 700 0.72rem/1.2 var(--display); letter-spacing: 0.1em; text-transform: uppercase; }
-.swatch.locked .dots { filter: saturate(0.3) brightness(0.65); }
-.equip { --cut: 0.4rem; margin-top: 0.6rem; padding: 0.45rem 0.8rem; font-size: 0.7rem; }
-.equip[aria-pressed="true"] { background: none; color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary); cursor: default; }
 
 /* The video. */
 
@@ -309,32 +128,46 @@ p { margin: 0; max-width: 60ch; }
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  background: var(--deep);
+  background: var(--night);
   border: 1px solid var(--line);
+  border-radius: 14px;
 }
 
+/* The shelf: screenshots side by side, moved sideways like the app's own row of games. */
+
+.shelf {
+  display: flex;
+  gap: 1.25rem;
+  margin: 1.75rem 0 0;
+  padding: 0.5rem max(var(--gutter), calc((100vw - var(--column)) / 2 + var(--gutter))) 1.25rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--magenta) transparent;
+}
+.shelf li { flex: 0 0 auto; scroll-snap-align: center; }
+.shelf img {
+  display: block;
+  height: min(74vh, 40rem);
+  width: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+/* What it does: four short answers, two to a row where there is room. */
+
+.answers { display: grid; gap: 2.25rem 3.5rem; margin: 2rem 0 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.answers dt { font: 700 1.2rem/1.2 var(--display); color: var(--cyan); }
+.answers dd { margin: 0.6rem 0 0; color: var(--dim); max-width: 44ch; }
+
+.quiet { background: linear-gradient(var(--night), var(--void)); }
 .pledge { font: 800 clamp(1.5rem, 4.4vw, 2.6rem)/1.2 var(--display); max-width: 22ch; }
 .pledge + p { margin-top: 1.5rem; color: var(--dim); }
 .pledge + p + p { margin-top: 1.25rem; }
 
-/* The end of the session: what the visit earned, set like the app's session summary, and the way in. */
-
-.finish { border-top: 1px solid var(--line); background: linear-gradient(var(--void), var(--deep)); }
-.finish > .column { display: grid; gap: 3rem; align-items: center; padding-block: clamp(3.5rem, 8vw, 6rem); }
-@media (min-width: 52rem) { .finish > .column { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); } }
-.session { --edge: color-mix(in srgb, var(--primary) 50%, transparent); max-width: 27rem; padding: 1.75rem 1.5rem 1.9rem; }
-.session h2 { color: var(--dim); font-weight: 500; font-size: 0.85rem; letter-spacing: 0.34em; text-align: center; text-transform: uppercase; }
-.session table { margin-top: 1.25rem; }
-.session .xp-rules th { color: var(--dim); }
-.session .xp-rules td { color: var(--text); }
-.session .total { margin-top: 1.25rem; max-width: none; font: 900 2.1rem/1 var(--display); text-align: center; text-shadow: 0 0 1.1rem var(--primary); }
-.session .level { margin-top: 0.9rem; max-width: none; color: var(--gold); font: 700 0.95rem/1.3 var(--display); letter-spacing: 0.1em; text-align: center; text-transform: uppercase; }
-.cta p { margin-top: 1.25rem; color: var(--dim); }
-.cta p + p { margin-top: 1.75rem; }
-
 /* The pages of text. */
 
-.masthead { border-bottom: 1px solid var(--line); background: var(--deep); }
+.masthead { border-bottom: 1px solid var(--line); background: var(--night); }
 .masthead .column { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; padding-block: 1rem; }
 .masthead .home { display: inline-flex; align-items: center; gap: 0.7rem; font: 800 1.1rem var(--display); letter-spacing: 0.08em; color: var(--text); text-decoration: none; }
 .masthead .home img { width: 2.2rem; height: 2.2rem; border-radius: 0.5rem; }
@@ -342,7 +175,7 @@ p { margin: 0; max-width: 60ch; }
 
 .prose { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .prose h1 { font-weight: 900; font-size: clamp(1.7rem, 5vw, 2.8rem); }
-.prose h2 { font-size: clamp(1.2rem, 2.6vw, 1.5rem); margin-top: 2.75rem; color: var(--primary); }
+.prose h2 { font-size: clamp(1.2rem, 2.6vw, 1.5rem); margin-top: 2.75rem; color: var(--cyan); }
 .prose p, .prose ul { margin-top: 1rem; max-width: 62ch; }
 .prose ul { padding-left: 1.2em; }
 .prose li + li { margin-top: 0.6rem; }
@@ -353,44 +186,6 @@ p { margin: 0; max-width: 60ch; }
 .prose th, .prose td { text-align: left; vertical-align: top; padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--line); }
 .prose th { font: 700 0.95rem var(--display); color: var(--dim); }
 
-/* The way into the test: five numbered steps, each with one thing to press. */
-.steps { display: grid; gap: 0.75rem; max-width: 40rem; margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: step; }
-.steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.25rem; margin: 0; padding: 1.4rem 0; border-top: 1px solid var(--line); counter-increment: step; }
-.steps li::before {
-  content: counter(step);
-  grid-row: 1 / span 3;
-  display: grid;
-  place-items: center;
-  width: 3.25rem;
-  height: 3.75rem;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: var(--void);
-  font: 800 1.3rem/1 var(--display);
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-}
-.steps h2 { margin-top: 0.45rem; color: var(--text); }
-.steps p { margin-top: 0.4rem; color: var(--dim); }
-.steps .button { justify-self: start; margin-top: 1rem; }
-
 footer { border-top: 1px solid var(--line); padding-block: 2.5rem 3.5rem; color: var(--dim); font-size: 1.05rem; }
 footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-bottom: 1rem; }
 footer p { max-width: none; }
-
-@media (max-width: 34rem) {
-  .hud-cta { display: none; }
-  /* On a phone a message comes up from the bottom, where it covers nothing being read. */
-  .toast { top: auto; bottom: 1rem; left: var(--gutter); width: auto; }
-  .hex, .steps li::before { width: 2.6rem; height: 3rem; font-size: 1.1rem; }
-  .stage-body h3, .steps h2 { min-height: 3rem; }
-  /* The steps, like the stages: the number beside the name, the rest at full width. */
-  .steps li { display: flow-root; }
-  .steps li::before { float: left; margin-right: 1rem; }
-  .steps h2 { display: flex; align-items: center; margin-top: 0; }
-  .steps p, .steps .button { clear: left; }
-  .steps p { margin-top: 0.75rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
