@@ -23,7 +23,7 @@
 
 <main class="column prose">
   <h1>How GameLaunch uses its permissions</h1>
-  <p class="lead">Two accesses, both optional, both granted by you in Android's own settings. The app works without either. Nothing they read leaves your device: the app's only use of the internet is Google Play Games, for your achievements, which you can switch off in Setup.</p>
+  <p class="lead">Two accesses, both optional, both granted by you in Android's own settings. The app works without either. It has no permission to use the internet, so nothing it reads leaves your device.</p>
 
   <video class="screen" controls playsinline preload="metadata" poster="../img/permissions-poster.jpg" width="1920" height="1080">
     <source src="../video/gamelaunch-permissions.mp4" type="video/mp4">
@@ -47,10 +47,9 @@
       <tr><td>Usage access (PACKAGE_USAGE_STATS)</td><td>Exact play time</td><td>You grant it in Android's settings. Optional</td></tr>
       <tr><td>Do Not Disturb access (ACCESS_NOTIFICATION_POLICY)</td><td>Focus mode</td><td>You grant it in Android's settings. Optional</td></tr>
       <tr><td>Vibration (VIBRATE)</td><td>A short buzz on button presses, which you can switch off in Setup</td><td>Granted when the app is installed</td></tr>
-      <tr><td>Internet (INTERNET)</td><td>Google Play Games only: signing in, and your trophies as achievements. Setup, Google Play Games switches it off</td><td>Granted when the app is installed</td></tr>
     </tbody>
   </table>
-  <p>GameLaunch does not ask for your location, your contacts, your files, the camera or the microphone. It finds your games by asking Android which installed apps can be started.</p>
+  <p>GameLaunch does not ask for internet access, your location, your contacts, your files, the camera or the microphone. It finds your games by asking Android which installed apps can be started.</p>
   <p>What the app keeps and what can leave your device is in the <a href="../privacy/">privacy policy</a>.</p>
 </main>
 
