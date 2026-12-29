@@ -23,7 +23,7 @@
 
 <main class="column prose">
   <h1>GameLaunch privacy policy</h1>
-  <p class="lead">Effective 2026-12-06.</p>
+  <p class="lead">Effective 2026-12-29.</p>
 
   <p>GameLaunch is an Android app by chrisdfennell. This policy says what the app does with information on your device.</p>
 
@@ -33,6 +33,7 @@
   <h2>What the app keeps on your device</h2>
   <ul>
     <li><strong>Your progress</strong>: the name you give your player, your level and XP, trophies, favorites, the games you hid or added, your settings, and a history of the sessions you started from GameLaunch (which game, when, and for how long).</li>
+    <li><strong>Your quests</strong>: today's board, the weekly quest and their progress. Quests are saved with your progress and carried in a backup file.</li>
     <li><strong>A picture of a week</strong>, when you press Share on a recap. The newest one is kept in the app's cache until the next one replaces it.</li>
   </ul>
   <p>Uninstalling the app, or clearing its data in Android's settings, deletes all of it.</p>
@@ -40,9 +41,14 @@
   <h2>What the app reads</h2>
   <ul>
     <li><strong>The list of installed apps that can be started</strong>, to show your games and the apps you may add. The list is read each time it is needed and is not kept.</li>
-    <li><strong>Usage statistics</strong>, only if you grant Usage access in Android's settings: how long each game was in the foreground, so that play time is exact. Without it, GameLaunch counts from when you started a game. You can take the access back at any time in Android's settings.</li>
+    <li><strong>Usage statistics</strong>, only if you grant Usage access in Android's settings: how long each game was in the foreground, so that play time is exact. Without it, GameLaunch counts from when you started a game. With it, how long the games in your library were played outside GameLaunch is also read, to count toward quests; it stays on the device. You can take the access back at any time in Android's settings.</li>
     <li><strong>The Do Not Disturb setting</strong>, only if you grant Do Not Disturb access and switch Focus mode on: GameLaunch then turns Do Not Disturb on while a game you started is in front and restores the earlier setting when you return.</li>
+    <li><strong>The battery, free memory and the screen's refresh rate</strong>, only while the Game HUD is on screen: the HUD shows them, and the session summary shows the peak battery temperature and the battery used. They are not kept.</li>
   </ul>
+
+  <p>The Game HUD is a small display over a game you started from GameLaunch. It is off until you switch it on and allow "Display over other apps" in Android's settings, where you can take it back at any time. The permission lets GameLaunch draw over other apps; GameLaunch cannot see the game or what you type or tap in it.</p>
+
+  <p>Shortcuts, only while GameLaunch is your Home app: the shortcuts that apps publish, such as an emulator's recent games, and the shortcuts you add to the Home screen with GameLaunch. GameLaunch reads them to show them as games in your library, keeps their names with your progress, and they stay on your device.</p>
 
   <h2>What leaves your device</h2>
   <p>Nothing, unless you move it yourself:</p>

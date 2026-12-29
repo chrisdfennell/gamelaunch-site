@@ -23,7 +23,7 @@
 
 <main class="column prose">
   <h1>How GameLaunch uses its permissions</h1>
-  <p class="lead">Two accesses, both optional, both granted by you in Android's own settings. The app works without either. It has no permission to use the internet, so nothing it reads leaves your device.</p>
+  <p class="lead">Three accesses, all optional, all granted by you in Android's own settings. The app works without any of them. It has no permission to use the internet, so nothing it reads leaves your device.</p>
 
   <video class="screen" controls playsinline preload="metadata" poster="../img/permissions-poster.jpg" width="1920" height="1080">
     <source src="../video/gamelaunch-permissions.mp4" type="video/mp4">
@@ -40,12 +40,18 @@
   <p><strong>Where you grant it.</strong> In GameLaunch, Setup, Boosters, Focus mode opens Android's Do Not Disturb access settings. After that, Focus mode is a switch, and it is off until you turn it on.</p>
   <p><strong>Without it.</strong> Focus mode cannot be switched on. Nothing else changes.</p>
 
+  <h2>Display over other apps</h2>
+  <p><strong>What it is for.</strong> The Game HUD: a small pill over a game you started from GameLaunch, with your session time, XP so far and battery. A tap opens a panel with battery temperature, free memory and the screen's refresh rate. GameLaunch cannot see the game, or what you type or tap in it. The HUD is gone when you come back to GameLaunch.</p>
+  <p><strong>Where you grant it.</strong> In GameLaunch, Setup, In game, Game HUD says what it is for and opens Android's Display over other apps settings. The HUD is off until you turn it on, and you can take the access back there at any time.</p>
+  <p><strong>Without it.</strong> There is no HUD. Nothing else changes.</p>
+
   <h2>Everything the app asks for</h2>
   <table>
     <thead><tr><th scope="col">Permission</th><th scope="col">Used for</th><th scope="col">Asked how</th></tr></thead>
     <tbody>
       <tr><td>Usage access (PACKAGE_USAGE_STATS)</td><td>Exact play time</td><td>You grant it in Android's settings. Optional</td></tr>
       <tr><td>Do Not Disturb access (ACCESS_NOTIFICATION_POLICY)</td><td>Focus mode</td><td>You grant it in Android's settings. Optional</td></tr>
+      <tr><td>Display over other apps (SYSTEM_ALERT_WINDOW)</td><td>The Game HUD</td><td>You grant it in Android's settings. Optional</td></tr>
       <tr><td>Vibration (VIBRATE)</td><td>A short buzz on button presses, which you can switch off in Setup</td><td>Granted when the app is installed</td></tr>
     </tbody>
   </table>
