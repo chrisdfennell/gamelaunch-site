@@ -1,8 +1,8 @@
 # The GameLaunch website
 
-The pages served at <https://chrisdfennell.github.io/gamelaunch-site/>: what GameLaunch is,
-its [privacy policy](https://chrisdfennell.github.io/gamelaunch-site/privacy/) and
-[how it uses its permissions](https://chrisdfennell.github.io/gamelaunch-site/permissions/).
+The pages served at <https://gamelaunch.games/>: what GameLaunch is,
+its [privacy policy](https://gamelaunch.games/privacy/) and
+[how it uses its permissions](https://gamelaunch.games/permissions/).
 
 GameLaunch is a game launcher for Android that plays like a game. This repository holds the
 website only. The app's source code is not public.
