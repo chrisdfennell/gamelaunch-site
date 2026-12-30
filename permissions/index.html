@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How GameLaunch uses its permissions</title>
-<meta name="description" content="GameLaunch asks for two optional accesses, Usage access and Do Not Disturb access. What each is for, where you grant it, and what the app does without it.">
+<meta name="description" content="GameLaunch asks for three optional accesses: Usage access, Do Not Disturb access and Display over other apps. What each is for, where you grant it, and what the app does without it.">
 <meta name="theme-color" content="#130b2e">
 <link rel="canonical" href="https://gamelaunch.games/permissions/">
 <link rel="icon" href="../img/favicon.png">
@@ -42,8 +42,10 @@
   <p><strong>Without it.</strong> Focus mode cannot be switched on. Nothing else changes.</p>
 
   <h2>Display over other apps</h2>
-  <p><strong>What it is for.</strong> The Game HUD: a small pill over a game you started from GameLaunch, with your session time, XP so far and battery. A tap opens a panel with battery temperature, free memory and the screen's refresh rate. GameLaunch cannot see the game, or what you type or tap in it. The HUD is gone when you come back to GameLaunch.</p>
-  <p><strong>Where you grant it.</strong> In GameLaunch, Setup, In game, Game HUD says what it is for and opens Android's Display over other apps settings. The HUD is off until you turn it on, and you can take the access back there at any time.</p>
+  <p><strong>What it is for.</strong> The Game HUD: a tiny see-through pill over a game you started from GameLaunch. Android asks for this access before an app may draw over another one. The pill shows one value: your battery level, or, if you pick it, the session time, XP so far, battery temperature, free memory or the screen's refresh rate.</p>
+  <p><strong>What a tap does.</strong> One tap shows your session time, XP so far and battery. A second tap shows everything, including battery temperature, free memory and the screen's refresh rate. The middle size shrinks back to tiny after 8 seconds, or later if your phone is set to give you more time. The full view stays open until you press Minimize or Close. You can drag the pill. Touches outside it go to your game. GameLaunch cannot see the game, or what you type or tap in it. The HUD is gone when you come back to GameLaunch.</p>
+  <p><strong>Where you grant it.</strong> In GameLaunch, Setup, In game, Game HUD says what it is for and opens Android's Display over other apps settings. The HUD is off until you turn it on. Once it is on, Tiny pill shows picks the value. While the HUD shows, Android may list it in your notifications.</p>
+  <p><strong>Turning it off.</strong> Switch Game HUD off in Setup, In game, or take the access back in Android's settings. Close on the full view hides the HUD until your next session. It is not offered on Android TV, on devices without a touchscreen, or on Android Go from Android 10.</p>
   <p><strong>Without it.</strong> There is no HUD. Nothing else changes.</p>
 
   <h2>Everything the app asks for</h2>
