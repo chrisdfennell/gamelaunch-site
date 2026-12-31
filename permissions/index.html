@@ -7,6 +7,12 @@
 <meta name="description" content="GameLaunch asks for three optional accesses: Usage access, Do Not Disturb access and Display over other apps. What each is for, where you grant it, and what the app does without it.">
 <meta name="theme-color" content="#130b2e">
 <link rel="canonical" href="https://gamelaunch.games/permissions/">
+<meta property="og:title" content="How GameLaunch uses its permissions">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gamelaunch.games/permissions/">
+<meta property="og:image" content="https://gamelaunch.games/img/share.jpg">
+<meta property="og:image:alt" content="GameLaunch: a game launcher that plays like a game">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/favicon.png">
 <link rel="stylesheet" href="../css/site.css">
 </head>
@@ -49,13 +55,13 @@
   <p><strong>Without it.</strong> There is no HUD. Nothing else changes.</p>
 
   <h2>Everything the app asks for</h2>
-  <table>
-    <thead><tr><th scope="col">Permission</th><th scope="col">Used for</th><th scope="col">Asked how</th></tr></thead>
-    <tbody>
-      <tr><td>Usage access (PACKAGE_USAGE_STATS)</td><td>Exact play time</td><td>You grant it in Android's settings. Optional</td></tr>
-      <tr><td>Do Not Disturb access (ACCESS_NOTIFICATION_POLICY)</td><td>Focus mode</td><td>You grant it in Android's settings. Optional</td></tr>
-      <tr><td>Display over other apps (SYSTEM_ALERT_WINDOW)</td><td>The Game HUD</td><td>You grant it in Android's settings. Optional</td></tr>
-      <tr><td>Vibration (VIBRATE)</td><td>A short buzz on button presses, which you can switch off in Setup</td><td>Granted when the app is installed</td></tr>
+  <table class="asks" role="table">
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Permission</th><th scope="col" role="columnheader">Used for</th><th scope="col" role="columnheader">Asked how</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><td role="cell">Usage access (<code>PACKAGE_USAGE_STATS</code>)</td><td role="cell" data-label="Used for: ">Exact play time</td><td role="cell" data-label="Asked how: ">You grant it in Android's settings. Optional</td></tr>
+      <tr role="row"><td role="cell">Do Not Disturb access (<code>ACCESS_NOTIFICATION_POLICY</code>)</td><td role="cell" data-label="Used for: ">Focus mode</td><td role="cell" data-label="Asked how: ">You grant it in Android's settings. Optional</td></tr>
+      <tr role="row"><td role="cell">Display over other apps (<code>SYSTEM_ALERT_WINDOW</code>)</td><td role="cell" data-label="Used for: ">The Game HUD</td><td role="cell" data-label="Asked how: ">You grant it in Android's settings. Optional</td></tr>
+      <tr role="row"><td role="cell">Vibration (<code>VIBRATE</code>)</td><td role="cell" data-label="Used for: ">A short buzz on button presses, which you can switch off in Setup</td><td role="cell" data-label="Asked how: ">Granted when the app is installed</td></tr>
     </tbody>
   </table>
   <p>GameLaunch does not ask for internet access, your location, your contacts, your files, the camera or the microphone. It finds your games by asking Android which installed apps can be started.</p>

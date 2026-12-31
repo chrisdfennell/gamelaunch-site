@@ -247,6 +247,7 @@ p { margin: 0; max-width: 60ch; }
 .stage-body p { color: var(--dim); }
 
 .shot { margin: 1.75rem 0 0; }
+.shot figcaption { margin-top: 0.6rem; color: var(--dim); font-size: 1rem; line-height: 1.3; text-align: center; }
 .shot img { --cut: 1.4rem; display: block; width: min(100%, 21rem); height: auto; margin-inline: auto; }
 
 /* With room, the screen stands beside the words, and the words stay in view while it goes by. */
@@ -352,6 +353,14 @@ p { margin: 0; max-width: 60ch; }
 .prose table { margin-top: 1.25rem; border-collapse: collapse; width: 100%; max-width: 62rem; }
 .prose th, .prose td { text-align: left; vertical-align: top; padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--line); }
 .prose th { font: 700 0.95rem var(--display); color: var(--dim); }
+.asks code { font-size: 0.8em; overflow-wrap: anywhere; }
+@media (max-width: 34rem) {
+  .asks, .asks tbody, .asks tr, .asks td { display: block; }
+  .asks thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .asks tr { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+  .prose .asks td { padding: 0.15rem 0; border: 0; }
+  .asks td[data-label]::before { content: attr(data-label); color: var(--dim); }
+}
 
 /* The way into the test: five numbered steps, each with one thing to press. */
 .steps { display: grid; gap: 0.75rem; max-width: 40rem; margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: step; }
